@@ -1,0 +1,14 @@
+@echo off
+echo [*] Removing DNS_Shield Firewall rules...
+netsh advfirewall firewall delete rule name=all remoteip=10.225.107.204
+powershell -Command "Get-NetFirewallRule | Where-Object {$_.DisplayName -like '*DNS_Shield*'} | Remove-NetFirewallRule"
+
+echo [*] Resetting Wi-Fi DNS to Automatic (DHCP)...
+netsh interface ip set dns "Wi-Fi" dhcp
+
+echo [*] Flushing Windows DNS and ARP caches...
+ipconfig /flushdns
+arp -d *
+
+echo [OK] Windows is reset and ready for the next demo!
+pause

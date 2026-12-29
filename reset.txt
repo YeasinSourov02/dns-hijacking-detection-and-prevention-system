@@ -1,0 +1,1 @@
+netsh advfirewall firewall delete rule name=all remoteip=10.225.107.204 & powershell -Command "Get-NetFirewallRule | Where-Object {$_.DisplayName -like '*DNS_Shield*'} | Remove-NetFirewallRule" & netsh interface ip set dns "Wi-Fi" dhcp & ipconfig /flushdns & arp -d *
